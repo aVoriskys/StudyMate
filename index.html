@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff3f8">
+  <meta name="description" content="StudyMate – jednoduchý studentský pomocník pro plánování, procvičování a shrnutí učiva.">
+  <title>StudyMate – studentský pomocník</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#uvod" aria-label="StudyMate – úvod"><span class="brand-icon">S</span><span>Study<span class="brand-pink">Mate</span><small>STUDUJ CHYTŘEJI, V KLIDU</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Otevřít navigaci" aria-expanded="false">☰</button>
+    <nav id="mainNav" aria-label="Hlavní navigace">
+      <a class="nav-link active" href="#uvod">Přehled</a><a class="nav-link" href="#planovac">Plánovač</a><a class="nav-link" href="#kalendar">Kalendář</a><a class="nav-link" href="#kvíz">Kvíz</a><a class="nav-link" href="#shrnutí">Shrnutí</a>
+    </nav>
+    <div class="profile"><span class="profile-dot">✿</span><span>Studentský režim</span></div>
+  </header>
+
+  <main id="uvod" class="page-wrap">
+    <section class="welcome"><div><p class="eyebrow">TVŮJ STUDIJNÍ KOUTEK</p><h1>Ahoj! Co dnes <span>zvládneme?</span> 🌸</h1><p class="muted">Malé kroky každý den. Vyber si, s čím chceš pomoct.</p></div><div class="date-pill" id="todayDate">Dnešní den</div></section>
+    <section class="stats" aria-label="Souhrnné statistiky">
+      <article class="stat-card"><span class="stat-icon rose">✎</span><div><small>Naplánované předměty</small><strong id="subjectCount">0</strong></div><span class="stat-note">v plánu</span></article>
+      <article class="stat-card"><span class="stat-icon lilac">✓</span><div><small>Dokončené kvízy</small><strong id="quizCount">0</strong></div><span class="stat-note">super práce!</span></article>
+      <article class="stat-card"><span class="stat-icon peach">☼</span><div><small>Tvůj studijní cíl</small><strong>25 min</strong></div><span class="stat-note">soustředění</span></article>
+    </section>
+
+    <section class="section-heading"><div><p class="eyebrow">VŠE NA JEDNOM MÍSTĚ</p><h2>Tvůj pracovní prostor</h2></div><span class="live-label"><i></i> připraveno ke studiu</span></section>
+    <section class="workspace">
+      <div class="main-column">
+        <article class="panel planner" id="planovac">
+          <div class="panel-head"><div class="title-icon rose">▤</div><div><h3>Studijní plánovač</h3><p>Rozděl si přípravu na malé části.</p></div><span class="tag">PLÁNOVAČ</span></div>
+          <form id="plannerForm" class="planner-form">
+            <label>Předmět<input id="subjectInput" required maxlength="60" placeholder="např. Biologie"></label>
+            <label>Téma ke studiu<input id="topicInput" required maxlength="100" placeholder="např. Buněčné dělení"></label>
+            <label>Datum zkoušky<input id="examDateInput" type="date" required></label>
+            <button class="button primary" type="submit">＋ Přidat do plánu</button>
+          </form>
+          <div class="schedule-head"><h4>Tvůj plán</h4><span id="planHint">Zatím tu nic není</span></div>
+          <div id="scheduleList" class="schedule-list"><div class="empty-state">Až přidáš předmět, ukáže se tu jednoduchý rozvrh přípravy. ✨</div></div>
+        </article>
+
+        <article class="panel calendar" id="kalendar">
+          <div class="panel-head"><div class="title-icon peach">▦</div><div><h3>Můj kalendář</h3><p>Zapiš si, co potřebuješ a na který den.</p></div><span class="tag peach-tag">JEN TVŮJ</span></div>
+          <div class="calendar-toolbar"><button type="button" class="calendar-arrow" id="prevMonth" aria-label="Předchozí měsíc">‹</button><h4 id="calendarMonth">Měsíc rok</h4><button type="button" class="calendar-arrow" id="nextMonth" aria-label="Další měsíc">›</button><button type="button" class="calendar-today" id="goToday">Dnes</button></div>
+          <div class="calendar-grid" id="calendarGrid" aria-label="Měsíční kalendář"></div>
+          <div class="calendar-selected"><div class="calendar-selected-head"><h4 id="selectedDateLabel">Události</h4><span id="eventCount">0 událostí</span></div><div id="dayEvents" class="day-events"><div class="empty-state">Vyber den a přidej si vlastní událost. 🌷</div></div></div>
+          <form id="eventForm" class="event-form"><label for="eventTitle">Co máš v plánu?</label><div class="event-input-row"><input id="eventTitle" maxlength="100" placeholder="např. Odevzdat seminární práci" required><button type="submit" class="button primary">＋ Přidat</button></div></form>
+          <p class="local-note">Události se ukládají jen v tomto prohlížeči a nejsou sdílené s ostatními.</p>
+        </article>
+
+        <article class="panel quiz" id="kvíz">
+          <div class="panel-head"><div class="title-icon lilac">☷</div><div><h3>Procvičování podle tebe</h3><p>Zadej předmět nebo vlož vlastní poznámky.</p></div><span class="tag lilac-tag">PROCVIČOVÁNÍ</span></div>
+          <form id="quizSetup" class="quiz-setup">
+            <label>Předmět nebo téma<input id="quizTopic" maxlength="60" placeholder="např. Základy práva"></label>
+            <label>Vlož své poznámky<textarea id="quizNotes" rows="4" placeholder="Vlož pár vět z poznámek. StudyMate z nich vytvoří otázky, které můžeš procvičit."></textarea></label>
+            <div class="quiz-setup-footer"><span>Bez poznámek můžeš procvičit ukázková témata.</span><button class="button primary" type="submit">Vytvořit kvíz ✨</button></div>
+          </form>
+          <div id="quizArea"><div class="empty-state">Zadej téma nebo vlož poznámky a připravím procvičování právě pro tebe.</div></div>
+        </article>
+
+        <article class="panel summarizer" id="shrnutí">
+          <div class="panel-head"><div class="title-icon peach">✧</div><div><h3>Rychlé shrnutí textu</h3><p>Vytáhni z poznámek hlavní body.</p></div><span class="tag peach-tag">NÁSTROJ</span></div>
+          <label class="sr-only" for="sourceText">Text ke shrnutí</label><textarea id="sourceText" rows="6" placeholder="Vlož nebo napiš svůj studijní text…"></textarea>
+          <div class="summary-actions"><span>Text zůstává v tomto prohlížeči.</span><button class="button primary" id="summarizeButton">Vytvořit shrnutí</button></div>
+          <div id="summaryResult" class="summary-result" aria-live="polite"></div>
+          <p class="local-note">📝 Jde o jednoduché automatické zpracování v prohlížeči, ne o výstup umělé inteligence.</p>
+        </article>
+      </div>
+
+      <aside class="side-column">
+        <article class="panel chatbot" id="chatbot">
+          <div class="panel-head"><div class="title-icon rose">☁</div><div><h3>Studijní chat</h3><p>Pomoc s otázkou k učivu</p></div></div>
+          <div class="demo-banner">DEMO · bez připojené AI</div>
+          <div class="chat-window" id="chatWindow" aria-live="polite"><div class="chat-bubble bot"><span class="bot-avatar">S</span><p>Ahoj! Napiš svou otázku. Připravím ti zadání, které můžeš zkopírovat do svého oblíbeného AI nástroje.</p></div></div>
+          <form id="chatForm" class="chat-form"><label class="sr-only" for="chatInput">Tvoje studijní otázka</label><textarea id="chatInput" rows="2" maxlength="500" placeholder="Na co se chceš zeptat?" required></textarea><button class="button primary" type="submit">Připravit zadání ↗</button></form>
+          <p class="local-note">Nic se nikam neposílá. Odpověď od AI získáš až po vlastním vložení zadání do externího nástroje.</p>
+        </article>
+        <article class="tip-card"><span class="tip-sparkle">✦</span><p class="eyebrow">MALÝ TIP</p><h3>Zkus metodu Pomodoro</h3><p>25 minut soustředění a pak krátká pauza. I malý studijní blok se počítá. 🌷</p></article>
+        <div class="privacy-card"><span>🔒</span><p><strong>Tvoje data zůstávají u tebe</strong><br>Plán i výsledky se ukládají jen v tomto prohlížeči.</p></div>
+      </aside>
+    </section>
+    <footer>StudyMate <span>♥</span> Studentský projekt · Všechny nástroje fungují přímo v prohlížeči.</footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
